@@ -1,0 +1,181 @@
+.teoria-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #020617, #0f172a);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 🔥 FONDO CON FORMAS */
+.bg-shapes .circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.25;
+}
+
+.c1 {
+  width: 300px;
+  height: 300px;
+  background: #22c55e;
+  top: 10%;
+  left: 10%;
+}
+
+.c2 {
+  width: 250px;
+  height: 250px;
+  background: #3b82f6;
+  bottom: 10%;
+  right: 10%;
+}
+
+.c3 {
+  width: 200px;
+  height: 200px;
+  background: #a855f7;
+  top: 50%;
+  left: 50%;
+}
+
+/* TARJETA */
+.teoria-container {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(0,0,0,0.6);
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(10px);}
+  to {opacity:1;}
+}
+
+.progreso-texto {
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+.titulo {
+  font-size: 22px;
+  margin: 10px 0;
+}
+
+.contenido {
+  color: #cbd5f5;
+  margin-bottom: 15px;
+}
+
+.pregunta {
+  margin-bottom: 15px;
+}
+
+/* OPCIONES */
+.opcion {
+  width: 100%;
+  margin: 8px 0;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: #1e293b;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.opcion:hover {
+  transform: scale(1.05);
+  background: #334155;
+}
+
+.correcto {
+  background: #22c55e !important;
+}
+
+.incorrecto {
+  background: #ef4444 !important;
+}
+
+/* FEEDBACK */
+.feedback-box {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.feedback-box.correcto {
+  color: #22c55e;
+}
+
+.feedback-box.incorrecto {
+  color: #ef4444;
+}
+
+/* PROGRESO */
+.barra {
+  height: 8px;
+  background: #1f2937;
+  margin-top: 15px;
+  border-radius: 10px;
+}
+
+.barra-progreso {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+  border-radius: 10px;
+  transition: 0.4s;
+}
+
+/* VOLVER */
+.btn-volver {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: #1e293b;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+.loading {
+  color: white;
+}
+
+
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 999;
+
+  background: #22c55e;
+  color: white;
+
+  padding: 14px 22px;
+  border-radius: 12px;
+
+  font-weight: bold;
+
+  animation: aparecerToast 0.3s ease;
+}
+
+@keyframes aparecerToast {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

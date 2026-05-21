@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0a0f1e;
+  font-family: 'Nunito', sans-serif;
+  color: white;
+  overflow-x: hidden;
+}
+
+.home {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Grid de fondo */
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(74,222,128,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74,222,128,0.06) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: 0;
+}
+
+/* Partículas */
+.particles {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Contenedor principal */
+.container {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  max-width: 1200px;
+  width: 100%;
+  z-index: 2;
+  position: relative;
+}
+
+/* ==================== LADO IZQUIERDO - IMAGEN GIRATORIA ==================== */
+.left {
+  position: relative;
+  width: 360px;
+  height: 360px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(74, 222, 128, 0.35);
+}
+
+.orbit1 {
+  width: 360px;
+  height: 360px;
+  animation: spinSlow 28s linear infinite;
+}
+
+.orbit2 {
+  width: 260px;
+  height: 260px;
+  animation: spinSlow 20s linear infinite reverse;
+}
+
+.main-img {
+  width: 185px;
+  height: 185px;
+  object-fit: contain;
+  animation: spinSlow 24s linear infinite;
+  filter: drop-shadow(0 0 35px rgba(74, 222, 128, 0.7));
+  z-index: 3;
+  position: relative;
+}
+
+.glow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(74, 222, 128, 0.22), transparent 70%);
+  border-radius: 50%;
+  z-index: 2;
+}
+
+/* ==================== LADO DERECHO ==================== */
+.right {
+  flex: 1;
+  min-width: 320px;
+  max-width: 480px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: 3.4rem;
+  line-height: 1.05;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+h1 span {
+  color: #4ade80;
+}
+
+p {
+  color: #94a3b8;
+  font-size: 1.15rem;
+  line-height: 1.65;
+  margin-bottom: 40px;
+}
+
+.buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 16px 32px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+button.primary {
+  background: #4ade80;
+  color: #0a0f1e;
+}
+
+button.primary:hover {
+  background: #22c55e;
+  transform: translateY(-4px);
+}
+
+button.secondary {
+  background: transparent;
+  border: 2px solid #4ade80;
+  color: #4ade80;
+}
+
+button.secondary:hover {
+  background: rgba(74, 222, 128, 0.1);
+  transform: translateY(-4px);
+}
+
+/* ==================== ANIMACIONES ==================== */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 992px) {
+  .container {
+    gap: 60px;
+  }
+  .left {
+    width: 300px;
+    height: 300px;
+  }
+  .main-img {
+    width: 160px;
+    height: 160px;
+  }
+  h1 {
+    font-size: 2.8rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    flex-direction: column;
+    text-align: center;
+    gap: 50px;
+  }
+  .left {
+    width: 260px;
+    height: 260px;
+  }
+  .main-img {
+    width: 140px;
+    height: 140px;
+  }
+  h1 {
+    font-size: 2.4rem;
+  }
+  .buttons {
+    justify-content: center;
+  }
+}

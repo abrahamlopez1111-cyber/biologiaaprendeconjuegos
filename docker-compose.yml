@@ -1,0 +1,201 @@
+version: "3.9"
+
+services:
+
+  # ======================
+  # 🧠 AUTH DB
+  # ======================
+  db_auth:
+    image: postgres:15
+    container_name: db_auth
+    restart: always
+    environment:
+      POSTGRES_DB: auth_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+    ports:
+      - "5440:5432"
+    volumes:
+      - auth_data:/var/lib/postgresql/data
+
+
+  # ======================
+  # 📚 CONTENIDO DB
+  # ======================
+  db_contenido:
+    image: postgres:15
+    container_name: db_contenido
+    restart: always
+    environment:
+      POSTGRES_DB: contenido_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+    ports:
+      - "5441:5432"
+    volumes:
+      - contenido_data:/var/lib/postgresql/data
+
+
+  # ======================
+  # 📊 PROCESO DB
+  # ======================
+  db_proceso:
+    image: postgres:15
+    container_name: db_proceso
+    restart: always
+    environment:
+      POSTGRES_DB: proceso_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+    ports:
+      - "5442:5432"
+    volumes:
+      - proceso_data:/var/lib/postgresql/data
+
+
+  # ======================
+  # 🎥 MULTIMEDIA DB
+  # ======================
+  db_multimedia:
+    image: postgres:15
+    container_name: db_multimedia
+    restart: always
+    environment:
+      POSTGRES_DB: multimedia_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+    ports:
+      - "5443:5432"
+    volumes:
+      - multimedia_data:/var/lib/postgresql/data
+
+
+  # ======================
+  # 👤 USUARIO DB
+  # ======================
+  db_usuario:
+    image: postgres:15
+    container_name: db_usuario
+    restart: always
+    environment:
+      POSTGRES_DB: usuario_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+    ports:
+      - "5444:5432"
+    volumes:
+      - usuario_data:/var/lib/postgresql/data
+
+
+  # ======================
+  # 🔐 AUTH SERVICE
+  # ======================
+  auth-service:
+    build: ./backend/servicio-autenticacion
+    container_name: auth_service
+    ports:
+      - "8009:8000"
+    depends_on:
+      - db_auth
+    environment:
+      DB_HOST: db_auth
+      DB_PORT: 5432
+      DB_NAME: auth_db
+      DB_USER: postgres
+      DB_PASSWORD: 123456
+
+
+  # ======================
+  # 📚 CONTENIDO SERVICE
+  # ======================
+  contenido-service:
+    build: ./backend/servicio-contenido
+    container_name: contenido_service
+    ports:
+      - "8001:8000"
+    depends_on:
+      - db_contenido
+    environment:
+      DB_HOST: db_contenido
+      DB_PORT: 5432
+      DB_NAME: contenido_db
+      DB_USER: postgres
+      DB_PASSWORD: 123456
+
+
+  # ======================
+  # 📊 PROCESO SERVICE
+  # ======================
+  proceso-service:
+    build: ./backend/servicio-proceso
+    container_name: proceso_service
+    ports:
+      - "8007:8000"
+    depends_on:
+      - db_proceso
+    environment:
+      DB_HOST: db_proceso
+      DB_PORT: 5432
+      DB_NAME: proceso_db
+      DB_USER: postgres
+      DB_PASSWORD: 123456
+
+
+  # ======================
+  # 🎥 MULTIMEDIA SERVICE
+  # ======================
+  multimedia-service:
+    build: ./backend/servicio-multimedia
+    container_name: multimedia_service
+    ports:
+      - "8010:8000"
+    depends_on:
+      - db_multimedia
+    environment:
+      DB_HOST: db_multimedia
+      DB_PORT: 5432
+      DB_NAME: multimedia_db
+      DB_USER: postgres
+      DB_PASSWORD: 123456
+
+
+  # ======================
+  # 👤 USUARIO SERVICE
+  # ======================
+  usuario-service:
+    build: ./backend/servicio-usuario
+    container_name: usuario_service
+    ports:
+      - "8012:8000"
+    depends_on:
+      - db_usuario
+    environment:
+      DB_HOST: db_usuario
+      DB_PORT: 5432
+      DB_NAME: usuario_db
+      DB_USER: postgres
+      DB_PASSWORD: 123456
+
+
+  # ======================
+  # 🌐 API GATEWAY
+  # ======================
+  gateway-service:
+    build: ./backend/servicio-gateway
+    container_name: gateway_service
+    ports:
+      - "8011:8000"
+    depends_on:
+      - auth-service
+      - contenido-service
+      - proceso-service
+      - multimedia-service
+      - usuario-service
+
+
+volumes:
+  auth_data:
+  contenido_data:
+  proceso_data:
+  multimedia_data:
+  usuario_data:

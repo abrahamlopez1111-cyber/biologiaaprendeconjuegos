@@ -1,0 +1,357 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --bg: #0a0f1e;
+  --sidebar-bg: #111827;
+  --border: #1f2937;
+  --text: #e2e8f0;
+  --green: #4ade80;
+  --green-dark: #16a34a;
+  --blue: #60a5fa;
+  --blue-glow: rgba(96, 165, 250, 0.7);
+  --gray: #374151;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+}
+
+/* ==================== LAYOUT ==================== */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ==================== SIDEBAR ==================== */
+.sidebar {
+  width: 260px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  padding: 24px 20px;
+  position: fixed;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.logo-text {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--green);
+}
+
+/* NAV */
+.nav-btn {
+  width: 100%;
+  padding: 14px 18px;
+  margin: 6px 0;
+  border-radius: 12px;
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: rgba(74, 222, 128, 0.18);
+  color: white;
+}
+
+/* LOGOUT */
+.sidebar-logout {
+  margin-top: auto;
+  padding: 14px;
+  background: #22c55e;
+  border: none;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ==================== MOBILE NAV ==================== */
+.top-nav {
+  display: none;
+  position: sticky;
+  top: 0;
+  background: rgba(10, 15, 30, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.top-nav-menu {
+  display: flex;
+  gap: 6px;
+}
+
+.top-nav .nav-btn {
+  flex: 1;
+  font-size: 12px;
+  padding: 10px 6px;
+  text-align: center;
+}
+
+.logout-btn-mobile {
+  background: #ef4444;
+  color: white;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 12px;
+  border: none;
+}
+
+/* ==================== CONTENIDO ==================== */
+.main-content {
+  flex: 1;
+  margin-left: 260px;
+  padding: 30px;
+}
+
+.titulo {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 900;
+  margin-bottom: 20px;
+}
+
+/* ==================== TEMAS ==================== */
+.tema-container {
+  margin-bottom: 30px;
+}
+
+.modulo-header {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.modulo-badge {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: black;
+  font-size: 13px;
+}
+
+.modulo-header h3 {
+  font-size: 18px;
+}
+
+.tema-desc {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+/* ==================== CAMINO ==================== */
+.camino {
+  position: relative;
+  max-width: 350px;
+  margin: 0 auto;
+  padding: 10px 0;
+  animation: fadeIn 0.3s ease;
+}
+
+.camino::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #1f2937;
+  transform: translateX(-50%);
+}
+
+/* ==================== NODOS ==================== */
+.nodo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 25px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.nodo {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 13px;
+}
+
+/* ESTADOS */
+.nodo.activo {
+  background: #1e40af;
+  border: 4px solid var(--blue);
+  box-shadow: 0 0 20px var(--blue-glow);
+}
+
+.nodo.completado {
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  border: 4px solid #86efac;
+  box-shadow: 0 0 20px rgba(74, 222, 128, 0.7);
+}
+
+.nodo.bloqueado {
+  background: var(--gray);
+  border: 4px solid #6b7280;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.nodo.activo:hover {
+  transform: scale(1.1);
+}
+
+/* TOOLTIP */
+.nodo-tooltip {
+  position: absolute;
+  bottom: 110%;
+  background: #111827;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  opacity: 0;
+  transition: 0.2s;
+}
+
+.nodo:hover .nodo-tooltip {
+  opacity: 1;
+}
+
+/* ==================== MENSAJES ==================== */
+.sin-ejercicios {
+  text-align: center;
+  color: #6b7280;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+/* 🔥 OCULTAR LÍNEA SI NO HAY NODOS */
+.camino:has(.sin-ejercicios)::before {
+  display: none;
+}
+
+/* ==================== LOADING ==================== */
+.loading {
+  text-align: center;
+  color: #94a3b8;
+  margin: 30px 0;
+}
+
+.error {
+  text-align: center;
+  color: red;
+}
+
+/* ==================== ANIMACIÓN ==================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 992px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  .top-nav {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .titulo {
+    font-size: 24px;
+  }
+
+  .nodo {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+
+
+
+
+.modulo-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* 🔥 NUEVO */
+.modulo-texto {
+  flex: 1;
+  text-align: center;
+}
+
+.modulo-texto h3 {
+  font-size: 18px;
+  margin-bottom: 2px;
+}
+
+.tema-desc {
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
